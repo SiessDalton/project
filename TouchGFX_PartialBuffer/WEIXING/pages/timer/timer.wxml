@@ -1,0 +1,64 @@
+<!-- timer.wxml - 专注计时器 -->
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">⏱️ 专注计时器</text>
+    <text class="page-subtitle">番茄工作法 · 远程同步设备</text>
+  </view>
+
+  <view wx:if="{{!connected}}" class="empty-state">
+    <view class="empty-state-icon">📡</view>
+    <text class="empty-state-text">请先在首页连接设备</text>
+  </view>
+
+  <view wx:if="{{connected}}">
+    <view class="timer-display card">
+      <view class="timer-ring">
+        <view class="timer-value">{{minStr}}:{{secStr}}</view>
+        <view class="timer-label">{{running ? '专注中...' : '准备开始'}}</view>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{!running}}">
+      <text class="card-title">⏰ 时长设置</text>
+      <view class="time-presets mt-16">
+        <view class="preset-btn {{preset15class}}" bindtap="setPreset" data-min="15"><text>15分</text></view>
+        <view class="preset-btn {{preset25class}}" bindtap="setPreset" data-min="25"><text>25分</text></view>
+        <view class="preset-btn {{preset30class}}" bindtap="setPreset" data-min="30"><text>30分</text></view>
+        <view class="preset-btn {{preset45class}}" bindtap="setPreset" data-min="45"><text>45分</text></view>
+        <view class="preset-btn {{preset60class}}" bindtap="setPreset" data-min="60"><text>60分</text></view>
+      </view>
+      <view class="custom-time mt-24">
+        <view class="time-input-row">
+          <button class="btn btn-outline btn-sm" bindtap="adjMin" data-d="-5">-5</button>
+          <text class="time-input-val">{{presetMinutes}} 分钟</text>
+          <button class="btn btn-outline btn-sm" bindtap="adjMin" data-d="5">+5</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="timer-controls">
+      <button wx:if="{{!running}}" class="btn btn-primary btn-lg" bindtap="startTimer">▶️ 开始专注</button>
+      <button wx:if="{{running && !paused}}" class="btn btn-outline btn-lg" bindtap="pauseTimer">⏸️ 暂停</button>
+      <button wx:if="{{running && paused}}" class="btn btn-primary btn-lg" bindtap="resumeTimer">▶️ 继续</button>
+      <button wx:if="{{running}}" class="btn btn-danger btn-lg mt-16" bindtap="stopTimer">⏹️ 停止</button>
+    </view>
+
+    <view class="card" wx:if="{{totalSessions > 0}}">
+      <text class="card-title">📊 专注统计</text>
+      <view class="grid-3 mt-16">
+        <view class="stat-item">
+          <text class="sensor-value" style="color:#6366F1;font-size:40rpx">{{totalSessions}}</text>
+          <text class="text-muted">总次数</text>
+        </view>
+        <view class="stat-item">
+          <text class="sensor-value" style="color:#22C55E;font-size:40rpx">{{totalMinutes}}</text>
+          <text class="text-muted">总分钟</text>
+        </view>
+        <view class="stat-item">
+          <text class="sensor-value" style="color:#F59E0B;font-size:40rpx">{{todaySessions}}</text>
+          <text class="text-muted">今日</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

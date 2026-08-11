@@ -1,0 +1,133 @@
+<!-- index.wxml - 首页 (v2) -->
+<view class="container">
+  <!-- 问候区域 -->
+  <view class="greeting-section">
+    <view class="greeting-left">
+      <view class="greeting-title"><text>你好，{{disp.greeting}}</text></view>
+      <view class="greeting-subtitle">{{connected ? '设备运行中 · 智能桌面助手' : '等待连接设备'}}</view>
+    </view>
+    <view class="greeting-right">
+      <view class="status-badge {{disp.onlineBadgeClass}}">
+        <view class="status-dot {{disp.onlineBadgeClass}}"></view>
+        <text>{{disp.onlineBadgeText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 未连接 -->
+  <view class="connect-panel" wx:if="{{!connected}}">
+    <view class="card" style="text-align:center;padding:60rpx 32rpx">
+      <view class="device-icon">🖥️</view>
+      <text class="empty-state-text" style="font-size:32rpx;margin-bottom:16rpx;display:block">连接智能桌面助手</text>
+      <text class="text-muted" style="font-size:24rpx">通过 WiFi 连接设备后可远程监控和控制</text>
+      <view class="ip-input-group">
+        <text class="input-label">设备 IP 地址</text>
+        <input class="ip-input" placeholder="192.168.1.xxx" placeholder-class="input-placeholder"
+               value="{{deviceIP}}" bindinput="onIPInput" type="text" />
+      </view>
+      <button class="btn btn-primary btn-lg connect-btn" bindtap="onConnectTap"
+              loading="{{connecting}}" disabled="{{connecting}}">
+        {{connecting ? '连接中...' : '🔗 连接设备'}}
+      </button>
+      <view class="scan-btn" bindtap="onScanTap">
+        <text class="text-muted">🔍 扫描局域网设备</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 已连接 -->
+  <view wx:if="{{connected}}">
+    <!-- 天气+位置 卡片 -->
+    <view class="card weather-card">
+      <view class="weather-left">
+        <view class="weather-location">{{disp.locationStr}}</view>
+        <view class="weather-desc">{{disp.weatherDesc}}</view>
+      </view>
+      <view class="weather-right">
+        <view class="weather-temp-main">
+          <text class="weather-temp-value">{{disp.weatherTemp}}</text>
+          <text class="weather-temp-unit">°C</text>
+        </view>
+        <view class="weather-meta">
+          <text>💧 {{disp.weatherHumidity}}%</text>
+          <text style="margin-left:16rpx">📅 {{disp.dateStr}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 传感器数据 2x2 -->
+    <view class="sensor-grid">
+      <view class="card sensor-card sensor-temp">
+        <view class="sensor-card-header">
+          <text class="sensor-card-icon">🌡️</text>
+          <text class="sensor-card-label">室内温度</text>
+        </view>
+        <view class="sensor-card-value">
+          <text class="sensor-num" style="color:#F59E0B">{{disp.tempStr}}</text>
+          <text class="sensor-unit-sm">°C</text>
+        </view>
+        <view class="sensor-card-bar">
+          <view class="sensor-bar-fill" style="background:linear-gradient(90deg,#F59E0B,#FBBF24);width:{{disp.tempPercent || 0}}%"></view>
+        </view>
+      </view>
+
+      <view class="card sensor-card sensor-humi">
+        <view class="sensor-card-header">
+          <text class="sensor-card-icon">💧</text>
+          <text class="sensor-card-label">室内湿度</text>
+        </view>
+        <view class="sensor-card-value">
+          <text class="sensor-num" style="color:#3B82F6">{{disp.humiStr}}</text>
+          <text class="sensor-unit-sm">%</text>
+        </view>
+        <view class="sensor-card-bar">
+          <view class="sensor-bar-fill" style="background:linear-gradient(90deg,#3B82F6,#60A5FA);width:{{disp.humiStr || 0}}%"></view>
+        </view>
+      </view>
+
+      <view class="card sensor-card sensor-person">
+        <view class="sensor-card-header">
+          <text class="sensor-card-icon">👤</text>
+          <text class="sensor-card-label">人员检测</text>
+        </view>
+        <view class="sensor-card-value">
+          <text class="sensor-num" style="color:{{disp.personColor}}">{{disp.personText}}</text>
+        </view>
+        <view class="sensor-card-sub">AI 概率 {{disp.aiProbStr}}%</view>
+      </view>
+
+      <view class="card sensor-card sensor-ai">
+        <view class="sensor-card-header">
+          <text class="sensor-card-icon">🧠</text>
+          <text class="sensor-card-label">AI 推理</text>
+        </view>
+        <view class="sensor-card-value">
+          <text class="sensor-num" style="color:#8B5CF6">{{disp.aiProbStr}}</text>
+          <text class="sensor-unit-sm">%</text>
+        </view>
+        <view class="sensor-card-sub">阈值 0.6</view>
+      </view>
+    </view>
+
+    <!-- 快捷入口 -->
+    <view class="card quick-section">
+      <text class="card-title" style="margin-bottom:20rpx;display:block">快捷操作</text>
+      <view class="quick-grid">
+        <view class="quick-item" bindtap="goDashboard">
+          <view class="quick-icon" style="background:linear-gradient(135deg,#6366F1,#818CF8)">📊</view>
+          <text class="quick-label">仪表盘</text>
+          <text class="quick-desc">传感器数据</text>
+        </view>
+        <view class="quick-item" bindtap="goControl">
+          <view class="quick-icon" style="background:linear-gradient(135deg,#06B6D4,#22D3EE)">🎮</view>
+          <text class="quick-label">设备控制</text>
+          <text class="quick-desc">远程操控</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="refresh-btn" bindtap="onRefresh">
+      <text class="text-muted">🔄 刷新数据</text>
+    </view>
+  </view>
+</view>

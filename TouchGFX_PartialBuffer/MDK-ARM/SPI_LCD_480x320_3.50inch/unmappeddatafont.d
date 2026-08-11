@@ -1,0 +1,13 @@
+spi_lcd_480x320_3.50inch\unmappeddatafont.o: ../touchgfx/generated/fonts/src/unmappeddatafont.cpp
+spi_lcd_480x320_3.50inch\unmappeddatafont.o: ../middlewares/st/touchgfx/framework/include/touchgfx/hal/FlashDataReader.hpp
+spi_lcd_480x320_3.50inch\unmappeddatafont.o: ../middlewares/st/touchgfx/framework/include/touchgfx/hal/Types.hpp
+spi_lcd_480x320_3.50inch\unmappeddatafont.o: D:\app\keil\ARM\ARMCC\Bin\..\include\assert.h
+spi_lcd_480x320_3.50inch\unmappeddatafont.o: D:\app\keil\ARM\ARMCC\Bin\..\include\stdint.h
+spi_lcd_480x320_3.50inch\unmappeddatafont.o: ../middlewares/st/touchgfx/framework/include/touchgfx/hal/Config.hpp
+spi_lcd_480x320_3.50inch\unmappeddatafont.o: ../touchgfx/generated/fonts/include/fonts/ApplicationFontProvider.hpp
+spi_lcd_480x320_3.50inch\unmappeddatafont.o: ../middlewares/st/touchgfx/framework/include/touchgfx/FontManager.hpp
+spi_lcd_480x320_3.50inch\unmappeddatafont.o: ../middlewares/st/touchgfx/framework/include/touchgfx/Font.hpp
+spi_lcd_480x320_3.50inch\unmappeddatafont.o: ../middlewares/st/touchgfx/framework/include/touchgfx/Unicode.hpp
+spi_lcd_480x320_3.50inch\unmappeddatafont.o: D:\app\keil\ARM\ARMCC\Bin\..\include\stdarg.h
+spi_lcd_480x320_3.50inch\unmappeddatafont.o: ../touchgfx/generated/fonts/include/fonts/CompressedUnmappedFontCache.hpp
+spi_lcd_480x320_3.50inch\unmappeddatafont.o: ../touchgfx/generated/fonts/include/fonts/UnmappedDataFont.hpp

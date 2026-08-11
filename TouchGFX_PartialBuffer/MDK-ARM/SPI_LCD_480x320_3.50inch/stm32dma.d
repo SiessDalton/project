@@ -1,0 +1,10 @@
+spi_lcd_480x320_3.50inch\stm32dma.o: ../TouchGFX/target/generated/STM32DMA.cpp
+spi_lcd_480x320_3.50inch\stm32dma.o: ../TouchGFX/target/generated/STM32DMA.hpp
+spi_lcd_480x320_3.50inch\stm32dma.o: ../middlewares/st/touchgfx/framework/include/touchgfx/hal/BlitOp.hpp
+spi_lcd_480x320_3.50inch\stm32dma.o: ../middlewares/st/touchgfx/framework/include/touchgfx/hal/Types.hpp
+spi_lcd_480x320_3.50inch\stm32dma.o: D:\app\keil\ARM\ARMCC\Bin\..\include\assert.h
+spi_lcd_480x320_3.50inch\stm32dma.o: D:\app\keil\ARM\ARMCC\Bin\..\include\stdint.h
+spi_lcd_480x320_3.50inch\stm32dma.o: ../middlewares/st/touchgfx/framework/include/touchgfx/hal/Config.hpp
+spi_lcd_480x320_3.50inch\stm32dma.o: ../middlewares/st/touchgfx/framework/include/touchgfx/hal/DMA.hpp
+spi_lcd_480x320_3.50inch\stm32dma.o: ../middlewares/st/touchgfx/framework/include/touchgfx/hal/Atomic.hpp
+spi_lcd_480x320_3.50inch\stm32dma.o: D:\app\keil\ARM\ARMCC\Bin\..\include\assert.h

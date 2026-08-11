@@ -1,0 +1,331 @@
+#include "asr.h"
+extern "C"{ void * __dso_handle = 0 ;}
+#include "setup.h"
+#include "HardwareSerial.h"
+
+uint32_t snid;
+
+/* 防重复触发 */
+static uint32_t last_cmd_tick = 0;
+#define CMD_DEBOUNCE_MS  2000
+
+/* 循环播放控制 */
+static uint8_t loop_playing = 0;      /* 是否正在循环播放 */
+static uint32_t loop_playid = 0;      /* 循环播放的音频ID */
+
+//{speak:小蝶-清新女声,vol:7,speed:10,platform:haohaodada}
+//{playid:10001,voice:你好主人，我叫蓝猫}
+//{playid:10002,voice:主人再见，随时叫我}
+//{playid:10003,voice:好的，请问吧，我在听}
+//{playid:10004,voice:正在思考，请稍等}
+//{playid:10005,voice:对不起，我没有听清，请再说一次}
+//{playid:10006,voice:回答完毕，还需要问别的吗}
+//{playid:10007,voice:抱歉，网络请求失败，请检查WiFi连接}
+//{playid:10008,voice:白噪声}
+//{playid:10009,voice:音量已调到最大}
+//{playid:10010,voice:音量已调到最小}
+//{playid:10011,voice:音量已增大}
+//{playid:10012,voice:音量已减小}
+//{playid:10013,voice:粉噪声}
+//{playid:10014,voice:海浪}
+//{playid:10015,voice:壁炉}
+//{playid:10016,voice:雨声}
+//{playid:10017,voice:已停止播放}
+
+/* 当前音量等级 (1-7) */
+static uint8_t current_vol = 1;
+
+/* 音量调节函数 */
+void set_volume(uint8_t vol)
+{
+  if(vol < 1) vol = 1;
+  if(vol > 7) vol = 7;
+  current_vol = vol;
+  vol_set(current_vol);
+}
+
+/* 开始循环播放 */
+void start_loop(uint32_t playid)
+{
+  loop_playing = 1;
+  loop_playid = playid;
+  prompt_play_by_cmd_id(playid, -1, NULL, false);
+}
+
+/* 停止循环播放 */
+void stop_loop(void)
+{
+  loop_playing = 0;
+  loop_playid = 0;
+  prompt_stop_play();
+}
+
+/*
+ * 循环播放任务
+ * 播放3秒音频 + 2秒间隙，让语音识别在间隙中工作
+ */
+void loop_play_task(void *param)
+{
+  for(;;)
+  {
+    if(loop_playing && loop_playid > 0)
+    {
+      /* 播放音频 */
+      prompt_play_by_cmd_id(loop_playid, -1, NULL, false);
+
+      /* 等待播放完成 */
+      while(prompt_is_playing() && loop_playing)
+      {
+        vTaskDelay(100);
+      }
+
+      if(!loop_playing || loop_playid == 0) continue;
+
+      /* 2秒间隙: 语音识别可以在此期间工作 */
+      vTaskDelay(2000);
+    }
+    else
+    {
+      vTaskDelay(200);
+    }
+  }
+}
+
+/*
+ * 语音识别回调
+ */
+void ASR_CODE(){
+  /* 防重复触发 */
+  uint32_t now = xTaskGetTickCount() * portTICK_PERIOD_MS;
+  if((now - last_cmd_tick) < CMD_DEBOUNCE_MS) {
+    return;
+  }
+  last_cmd_tick = now;
+
+  /* 收到新命令时，先停止当前播放 */
+  if(loop_playing) {
+    prompt_stop_play();
+    loop_playing = 0;
+    loop_playid = 0;
+    vTaskDelay(200);  /* 等待停止完成 */
+  }
+
+  set_state_enter_wakeup(60000);
+  switch (snid) {
+   case 5:
+    /* DeepSeek 问答触发 */
+    Serial.println("DEEPSEEK");
+    break;
+
+   case 16:
+    /* 返回主页面 (ASRTO已自动播报) */
+    Serial.println("HOME");
+    break;
+
+   case 17:
+    /* 进入专注模式 (ASRTO已自动播报) */
+    Serial.println("STUDY");
+    break;
+
+   case 18:
+    /* 进入助眠模式 (ASRTO已自动播报) */
+    Serial.println("SLEEP");
+    break;
+
+   case 19:
+    /* 开启定时功能 (ASRTO已自动播报) */
+    Serial.println("TIMER");
+    break;
+
+   case 20:
+    /* 进入更多 (ASRTO已自动播报) */
+    Serial.println("MORE");
+    break;
+
+   case 21:
+    /* 查看实时温度 (ASRTO已自动播报) */
+    Serial.println("TEMP");
+    break;
+
+   case 22:
+    /* 开启自动亮度 (ASRTO已自动播报) */
+    Serial.println("BRON");
+    break;
+
+   case 23:
+    /* 关闭自动亮度 (ASRTO已自动播报) */
+    Serial.println("BROF");
+    break;
+
+   case 24:
+    /* 进入健康检测 (ASRTO已自动播报) */
+    Serial.println("HLTH");
+    break;
+
+   case 25:
+    /* 开启坐姿识别 (ASRTO已自动播报) */
+    Serial.println("PTON");
+    break;
+
+   case 26:
+    /* 关闭坐姿识别 (ASRTO已自动播报) */
+    Serial.println("PTOF");
+    break;
+
+   case 27:
+    /* 开启疲劳检测 (ASRTO已自动播报) */
+    Serial.println("FTON");
+    break;
+
+   case 28:
+    /* 关闭疲劳检测 (ASRTO已自动播报) */
+    Serial.println("FTOF");
+    break;
+
+   case 6:
+    /* 循环播放白噪声 */
+    start_loop(10008);
+    break;
+
+   case 11:
+    /* 循环播放粉噪声 */
+    start_loop(10013);
+    break;
+
+   case 12:
+    /* 循环播放海浪 */
+    start_loop(10014);
+    break;
+
+   case 13:
+    /* 循环播放壁炉 */
+    start_loop(10015);
+    break;
+
+   case 14:
+    /* 循环播放雨声 */
+    start_loop(10016);
+    break;
+
+   case 15:
+    /* 停止播放 */
+    stop_loop();
+    break;
+
+   case 7:
+    /* 增大音量 */
+    set_volume(current_vol + 1);
+    break;
+
+   case 8:
+    /* 减小音量 */
+    set_volume(current_vol - 1);
+    break;
+
+   case 9:
+    /* 最大音量 */
+    set_volume(7);
+    break;
+
+   case 10:
+    /* 最小音量 */
+    set_volume(1);
+    break;
+  }
+}
+
+/*
+ * 串口接收任务
+ */
+void serial_rx_task(void *param)
+{
+  char rx_buf[64];
+  uint8_t rx_idx = 0;
+
+  for(;;)
+  {
+    while(Serial.available() > 0)
+    {
+      char c = Serial.read();
+      if(c == '\n' || rx_idx >= sizeof(rx_buf)-1)
+      {
+        rx_buf[rx_idx] = '\0';
+        if(rx_idx > 0)
+        {
+          /* 播放指令: PLAY:xxxxx */
+          if(rx_buf[0]=='P' && rx_buf[1]=='L' && rx_buf[2]=='A' && rx_buf[3]=='Y' && rx_buf[4]==':')
+          {
+            uint32_t playid = 0;
+            for(uint8_t i=5; rx_buf[i]>='0' && rx_buf[i]<='9'; i++)
+            {
+              playid = playid * 10 + (rx_buf[i] - '0');
+            }
+            if(playid >= 10001)
+            {
+              start_loop(playid);
+            }
+          }
+          /* 停止指令: STOP */
+          else if(rx_buf[0]=='S' && rx_buf[1]=='T' && rx_buf[2]=='O' && rx_buf[3]=='P')
+          {
+            stop_loop();
+          }
+          /* 音量指令: VOL:x */
+          else if(rx_buf[0]=='V' && rx_buf[1]=='O' && rx_buf[2]=='L' && rx_buf[3]==':')
+          {
+            uint8_t vol = rx_buf[4] - '0';
+            if(vol >= 1 && vol <= 7)
+            {
+              set_volume(vol);
+            }
+          }
+        }
+        rx_idx = 0;
+      }
+      else if(c != '\r')
+      {
+        rx_buf[rx_idx++] = c;
+      }
+    }
+    vTaskDelay(10);
+  }
+}
+
+void hardware_init(){
+  vol_set(1);
+  Serial.begin(115200);
+  xTaskCreate(serial_rx_task, "serial_rx", 256, NULL, 1, NULL);
+  xTaskCreate(loop_play_task, "loop_play", 256, NULL, 1, NULL);
+  vTaskDelete(NULL);
+}
+
+void setup()
+{
+  //{ID:0,keyword:"唤醒词",ASR:"蓝猫",ASRTO:"我在"}
+  //{ID:5,keyword:"命令词",ASR:"问一问",ASRTO:"好的，请问吧，我在听"}
+  //{ID:6,keyword:"命令词",ASR:"白噪声",ASRTO:"好的，正在播放"}
+  //{ID:7,keyword:"命令词",ASR:"增大音量",ASRTO:"好的，音量已增大"}
+  //{ID:8,keyword:"命令词",ASR:"减小音量",ASRTO:"好的，音量已减小"}
+  //{ID:9,keyword:"命令词",ASR:"最大音量",ASRTO:"好的，音量已调到最大"}
+  //{ID:10,keyword:"命令词",ASR:"最小音量",ASRTO:"好的，音量已调到最小"}
+  //{ID:11,keyword:"命令词",ASR:"粉噪声",ASRTO:"好的，正在播放"}
+  //{ID:12,keyword:"命令词",ASR:"海浪",ASRTO:"好的，正在播放"}
+  //{ID:13,keyword:"命令词",ASR:"壁炉",ASRTO:"好的，正在播放"}
+  //{ID:14,keyword:"命令词",ASR:"雨声",ASRTO:"好的，正在播放"}
+  //{ID:15,keyword:"命令词",ASR:"停止播放",ASRTO:"好的，已停止播放"}
+  //{ID:16,keyword:"命令词",ASR:"返回主页面",ASRTO:"好的，正在返回主页面"}
+  //{ID:17,keyword:"命令词",ASR:"进入专注模式",ASRTO:"好的，正在进入专注模式"}
+  //{ID:18,keyword:"命令词",ASR:"进入助眠模式",ASRTO:"好的，正在进入助眠模式"}
+  //{ID:19,keyword:"命令词",ASR:"开启定时功能",ASRTO:"好的，正在开启定时"}
+  //{ID:20,keyword:"命令词",ASR:"进入更多",ASRTO:"好的，正在进入更多"}
+  //{ID:21,keyword:"命令词",ASR:"查看实时温度",ASRTO:"好的，正在查看温度"}
+  //{ID:22,keyword:"命令词",ASR:"开启自动亮度",ASRTO:"好的，已开启自动亮度"}
+  //{ID:23,keyword:"命令词",ASR:"关闭自动亮度",ASRTO:"好的，已关闭自动亮度"}
+  //{ID:24,keyword:"命令词",ASR:"进入健康检测",ASRTO:"好的，正在进入健康检测"}
+  //{ID:25,keyword:"命令词",ASR:"开启坐姿识别",ASRTO:"好的，已开启坐姿识别"}
+  //{ID:26,keyword:"命令词",ASR:"关闭坐姿识别",ASRTO:"好的，已关闭坐姿识别"}
+  //{ID:27,keyword:"命令词",ASR:"开启疲劳检测",ASRTO:"好的，已开启疲劳检测"}
+  //{ID:28,keyword:"命令词",ASR:"关闭疲劳检测",ASRTO:"好的，已关闭疲劳检测"}
+}
+
+/** edittype="asr_procode" */

@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//d/stm32_project/Project/Test/TouchGFX_PartialBuffer/TouchGFX_PartialBuffer/**)",
+      "Read(//d/stm32_project/Project/Test/TouchGFX_PartialBuffer/TouchGFX_PartialBuffer/Core/Src/**)",
+      "Read(//d/stm32_project/Project/FreeRTOS/TouchGFX_QSPI/TouchGFX_PartialBuffer/TouchGFX_PartialBuffer/BSP/ASRPRO/**)"
+    ],
+    "additionalDirectories": [
+      "D:\\stm32_project\\Project\\FreeRTOS\\TouchGFX_QSPI\\TouchGFX_PartialBuffer\\TouchGFX_PartialBuffer\\BSP\\LD2410",
+      "D:\\stm32_project\\Project\\FreeRTOS\\TouchGFX_QSPI\\TouchGFX_PartialBuffer\\TouchGFX_PartialBuffer\\BSP\\MQ4"
+    ]
+  }
+}

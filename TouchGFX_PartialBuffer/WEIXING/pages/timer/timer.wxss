@@ -1,0 +1,26 @@
+/* timer.wxss */
+
+.timer-display { text-align: center; }
+.timer-ring {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 60rpx 0;
+}
+.timer-value { font-size: 120rpx; font-weight: 700; font-family: 'Menlo', 'Courier New', monospace; }
+.timer-label { font-size: 28rpx; color: var(--text-muted); margin-top: 16rpx; }
+
+.time-presets { display: flex; justify-content: space-between; gap: 12rpx; }
+.preset-btn {
+  flex: 1; text-align: center; padding: 20rpx 0;
+  background: var(--bg-card); border-radius: var(--radius-md);
+  border: 1rpx solid var(--border-color); font-size: 26rpx; color: var(--text-secondary);
+}
+.preset-btn.active { border-color: var(--primary); background: rgba(99,102,241,0.15); color: var(--primary); }
+.preset-btn:active { background: var(--bg-card-hover); }
+
+.time-input-row { display: flex; align-items: center; justify-content: center; gap: 24rpx; }
+.time-input-val { font-size: 36rpx; font-weight: 600; color: var(--text-primary); }
+
+.timer-controls { margin-top: 16rpx; }
+.timer-controls button { width: 100%; }
+
+.stat-item { text-align: center; }

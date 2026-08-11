@@ -1,0 +1,106 @@
+<!-- dashboard.wxml - 传感器仪表盘 -->
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">📊 传感器仪表盘</text>
+    <text class="page-subtitle">实时环境数据监测</text>
+  </view>
+
+  <view wx:if="{{!connected}}" class="empty-state">
+    <view class="empty-state-icon">📡</view>
+    <text class="empty-state-text">请先在首页连接设备</text>
+  </view>
+
+  <view wx:if="{{connected}}">
+    <!-- 温湿度组合卡片 -->
+    <view class="card temp-humi-card">
+      <view class="card-header">
+        <text class="card-title">🌡️ 温湿度 (AHT20 / 0x38)</text>
+        <text class="text-muted" style="font-size:22rpx">{{disp.aht20Valid ? '数据正常' : '等待数据'}}</text>
+      </view>
+      <view class="temp-humi-row">
+        <view class="temp-section">
+          <text class="sensor-value" style="color:#F59E0B;font-size:72rpx">{{disp.tempStr}}</text>
+          <text class="sensor-unit" style="font-size:32rpx">°C</text>
+        </view>
+        <view class="humi-section">
+          <text class="sensor-value" style="color:#3B82F6;font-size:72rpx">{{disp.humiStr}}</text>
+          <text class="sensor-unit" style="font-size:32rpx">%</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="grid-2">
+      <!-- 光照 (BH1750) -->
+      <view class="card sensor-card">
+        <text class="card-title">💡 环境光照</text>
+        <text class="text-muted" style="font-size:20rpx">BH1750 (0x46)</text>
+        <view class="sensor-value mt-16" style="color:#FBBF24">{{disp.luxStr}}</view>
+        <text class="sensor-unit">lux</text>
+        <view class="mt-8">
+          <text class="text-muted" style="font-size:22rpx">
+            自动亮度: {{disp.autoBrightness ? '🟢 开' : '⚫ 关'}}
+          </text>
+        </view>
+      </view>
+
+      <!-- AI 推理 -->
+      <view class="card sensor-card">
+        <text class="card-title">🧠 AI 推理</text>
+        <text class="text-muted" style="font-size:20rpx">X-CUBE-AI v2.2.0</text>
+        <view class="sensor-value mt-16" style="color:{{disp.aiColor}}">{{disp.aiProbPercent}}%</view>
+        <view class="progress-bar mt-8">
+          <view class="progress-fill {{disp.aiProgressClass}}" style="width:{{disp.aiProbWidth}}%"></view>
+        </view>
+        <text class="text-muted" style="font-size:22rpx">阈值: {{disp.aiThreshold}}</text>
+      </view>
+    </view>
+
+    <!-- LD2410 雷达 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="card-title">📡 毫米波雷达 (LD2410)</text>
+        <view class="status-dot {{disp.ldStatusDotClass}}"></view>
+      </view>
+      <text class="text-muted" style="font-size:20rpx">协议: F4F3F2F1...F8F7F6F5 (USART2)</text>
+      <view class="grid-2 mt-16">
+        <view class="radar-item">
+          <text class="text-muted">🏃 运动目标</text>
+          <text class="sensor-value" style="font-size:40rpx;color:#22C55E">{{disp.ldMovingDist}}<text class="sensor-unit">cm</text></text>
+          <text class="text-muted" style="font-size:20rpx">能量: {{disp.ldMovingEnergy}}</text>
+        </view>
+        <view class="radar-item">
+          <text class="text-muted">🧍 静止目标</text>
+          <text class="sensor-value" style="font-size:40rpx;color:#3B82F6">{{disp.ldStationaryDist}}<text class="sensor-unit">cm</text></text>
+          <text class="text-muted" style="font-size:20rpx">能量: {{disp.ldStationaryEnergy}}</text>
+        </view>
+      </view>
+      <view class="mt-16 text-center">
+        <text class="text-muted">状态: {{disp.ldMotionState}} | 帧数: {{disp.ldFrameCount}}</text>
+      </view>
+    </view>
+
+    <!-- MQ-4 燃气 -->
+    <view class="card" wx:if="{{disp.mq4VoltageStr}}">
+      <text class="card-title">⛽ 燃气传感器 (MQ-4 / ADC1 PA4)</text>
+      <view class="mt-16">
+        <view class="sensor-value" style="color:{{disp.mq4VoltageColor}}">{{disp.mq4VoltageStr}}<text class="sensor-unit">V</text></view>
+        <text class="text-muted">ADC 原始值: {{disp.mq4AdcStr}} / 65536</text>
+      </view>
+    </view>
+
+    <!-- 系统信息 -->
+    <view class="card" wx:if="{{disp.sysUptime}}">
+      <text class="card-title">⏱️ 系统信息</text>
+      <view class="mt-16">
+        <text class="text-secondary">运行时间: {{disp.sysUptime}}</text>
+      </view>
+      <view class="mt-8">
+        <text class="text-secondary">低功耗模式: {{disp.sysLowPower ? '🔋 开启' : '⚡ 正常'}}</text>
+      </view>
+    </view>
+
+    <view class="refresh-btn" bindtap="onRefresh">
+      <text class="text-muted">🔄 刷新</text>
+    </view>
+  </view>
+</view>

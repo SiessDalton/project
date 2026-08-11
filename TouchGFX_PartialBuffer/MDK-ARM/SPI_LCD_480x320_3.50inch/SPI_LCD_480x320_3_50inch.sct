@@ -1,0 +1,52 @@
+; *************************************************************
+; *** Scatter-Loading Description File for STM32H743VITx    ***
+; *** TouchGFX + QSPI (W25Q128) + FreeRTOS                 ***
+; *************************************************************
+;
+; Memory Map:
+;   Internal Flash  : 0x08000000  2MB    Code / RO data / RW data
+;   DTCM RAM        : 0x20000000  128KB  Stack / FreeRTOS heap
+;   AXI SRAM        : 0x24000000  512KB  Frame buffer + general RAM
+;   QSPI Flash (MM) : 0x90000000  16MB   TouchGFX image assets
+
+; =====================================================================
+; Load Region 1 — Internal Flash (code + data)
+; =====================================================================
+LR_IROM1 0x08000000 0x00200000  {
+
+  ; --- Code and Read-Only Data ---
+  ER_IROM1 0x08000000 0x00200000  {
+   *.o (RESET, +First)
+   *(InRoot$$Sections)
+   .ANY (+RO)
+   .ANY (+XO)
+  }
+
+  ; --- DTCM RAM: Stack, RW/ZI, FreeRTOS heap (128KB) ---
+  RW_IRAM1 0x20000000 0x00020000  {
+   .ANY (+RW +ZI)
+  }
+
+  ; --- AXI SRAM: TouchGFX Frame Buffer (480x320 RGB565 = 300KB) ---
+  RW_IRAM2_FB 0x24000000 UNINIT 0x0004B000  {
+   *(TouchGFX_Framebuffer)
+  }
+
+  ; --- AXI SRAM: General RAM (remaining ~220KB) ---
+  RW_IRAM2 0x2404B000 0x00035000  {
+   .ANY (+RW +ZI)
+  }
+}
+
+; =====================================================================
+; Load Region 2 — QSPI Flash W25Q128 (TouchGFX image assets)
+; Memory-mapped to 0x90000000 at runtime
+; NOTE: Must be programmed to QSPI flash separately via
+;       STM32CubeProgrammer or QSPI programming tool
+; =====================================================================
+LR_ROM1 0x90000000 0x01000000  {
+  ER_ROM1 0x90000000 0x01000000  {
+   *(ExtFlashSection)
+   *(ExtFlashExtraSection)
+  }
+}

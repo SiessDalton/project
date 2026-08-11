@@ -1,0 +1,7 @@
+#include <touchgfx/hal/Types.hpp>
+
+FONT_GLYPH_LOCATION_FLASH_PRAGMA
+KEEP extern const uint8_t unicodes_SourceHanSansSC_Heavy_otf_15_4bpp_4[] FONT_GLYPH_LOCATION_FLASH_ATTRIBUTE = {
+    // Unicode: [0x2014]
+    0xF4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x0F, 0xA3, 0xAA, 0xAA, 0xAA, 0xAA, 0xAA, 0x0A
+};

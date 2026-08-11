@@ -1,0 +1,1 @@
+spi_lcd_480x320_3.50inch\startup_stm32h743xx.o: startup_stm32h743xx.s

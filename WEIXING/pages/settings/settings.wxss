@@ -1,0 +1,42 @@
+/* settings.wxss */
+
+.city-picker-btn {
+  background: var(--bg-card-solid); border: 1rpx solid var(--border-color);
+  border-radius: var(--radius-sm); padding: 16rpx 24rpx;
+  color: var(--text-primary); font-size: 26rpx; text-align: center;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.param-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12rpx; }
+.param-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12rpx 16rpx; background: rgba(255,255,255,0.03);
+  border-radius: var(--radius-sm); font-size: 24rpx;
+}
+.param-item text:last-child { color: var(--text-primary); font-weight: 500; }
+
+.settings-ip-input {
+  flex: 1; background: var(--bg-card-solid); border: 1rpx solid var(--border-color);
+  border-radius: var(--radius-sm); padding: 16rpx 24rpx; color: var(--text-primary); font-size: 26rpx;
+}
+
+/* 命令列表 */
+.cmd-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8rpx; }
+.cmd-item {
+  display: flex; align-items: center; padding: 8rpx 12rpx;
+  background: rgba(255,255,255,0.03); border-radius: var(--radius-sm);
+}
+.cmd-name { color: var(--primary); font-size: 22rpx; font-weight: 600; width: 80rpx; }
+.cmd-label { color: var(--text-primary); font-size: 22rpx; flex: 1; }
+.cmd-screen { color: var(--text-muted); font-size: 18rpx; }
+
+/* 任务列表 */
+.task-list {}
+.task-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16rpx; border-bottom: 1rpx solid var(--border-color);
+}
+.task-item:last-child { border-bottom: none; }
+.task-name { color: var(--text-primary); font-size: 26rpx; font-weight: 500; }
+.task-desc { color: var(--text-muted); font-size: 20rpx; display: block; margin-top: 4rpx; }
+.task-meta { display: flex; gap: 16rpx; font-size: 22rpx; text-align: right; flex-direction: column; }

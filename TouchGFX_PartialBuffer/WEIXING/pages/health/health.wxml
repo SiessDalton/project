@@ -1,0 +1,74 @@
+<!-- health.wxml - 健康监测 -->
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">❤️ 健康监测</text>
+    <text class="page-subtitle">AI 人员检测 · 坐姿识别 · 疲劳检测</text>
+  </view>
+
+  <view wx:if="{{!connected}}" class="empty-state">
+    <view class="empty-state-icon">📡</view>
+    <text class="empty-state-text">请先在首页连接设备</text>
+  </view>
+
+  <view wx:if="{{connected}}">
+    <!-- AI 人员检测 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="card-title">🧠 AI 人员检测</text>
+        <view class="status-dot {{disp.statusDotClass}}"></view>
+      </view>
+      <text class="text-muted" style="font-size:20rpx">模型: ld2410_person | 阈值: {{disp.aiThreshold}}</text>
+
+      <view class="probability-ring mt-24">
+        <view class="ring-value" style="color:{{disp.personColor}}">{{disp.probPercent}}%</view>
+        <view class="ring-label">人员概率</view>
+      </view>
+
+      <view class="progress-bar mt-24">
+        <view class="progress-fill {{disp.progressClass}}" style="width:{{disp.probWidth}}%"></view>
+      </view>
+
+      <view class="mt-16 text-center">
+        <text class="text-secondary">状态: {{disp.personStatusText}}</text>
+      </view>
+    </view>
+
+    <view class="grid-2">
+      <!-- 坐姿监测 -->
+      <view class="card">
+        <view class="card-header"><text class="card-title">🧘 坐姿监测</text></view>
+        <text class="text-muted" style="font-size:20rpx">OpenMV 摄像头分析</text>
+        <view class="mt-16">
+          <view class="sensor-value" style="color:{{disp.postureColor}}">{{disp.postureText}}</view>
+          <view class="mt-8" wx:if="{{healthData && healthData.posture_warning}}">
+            <text class="text-danger">⚠️ 坐姿不良!</text>
+          </view>
+        </view>
+        <view class="ctrl-btn {{disp.postureOn ? 'active' : ''}}" bindtap="onPostureTap" style="margin-top:16rpx">
+          <text class="ctrl-icon">{{disp.postureOn ? '🟢' : '⚪'}}</text>
+          <text class="ctrl-label">{{disp.postureOn ? '坐姿检测中' : '开启坐姿检测'}}</text>
+        </view>
+      </view>
+
+      <!-- 疲劳检测 -->
+      <view class="card">
+        <view class="card-header"><text class="card-title">😴 疲劳检测</text></view>
+        <text class="text-muted" style="font-size:20rpx">OpenMV 面部分析</text>
+        <view class="mt-16">
+          <view class="sensor-value" style="color:{{disp.fatigueColor}}">{{disp.fatigueText}}</view>
+          <view class="mt-8" wx:if="{{healthData && healthData.fatigue_warning}}">
+            <text class="text-warning">⚠️ 疲劳警告!</text>
+          </view>
+        </view>
+        <view class="ctrl-btn {{disp.fatigueOn ? 'active' : ''}}" bindtap="onFatigueTap" style="margin-top:16rpx">
+          <text class="ctrl-icon">{{disp.fatigueOn ? '😴' : '⚪'}}</text>
+          <text class="ctrl-label">{{disp.fatigueOn ? '疲劳检测中' : '开启疲劳检测'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="refresh-btn" bindtap="onRefresh">
+      <text class="text-muted">🔄 刷新数据</text>
+    </view>
+  </view>
+</view>

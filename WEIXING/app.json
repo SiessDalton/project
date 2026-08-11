@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/dashboard/dashboard",
+    "pages/control/control",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "智能桌面助手",
+    "navigationBarBackgroundColor": "#0F172A",
+    "backgroundColor": "#0F172A",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#64748B",
+    "selectedColor": "#6366F1",
+    "backgroundColor": "#1E293B",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "🏠 首页"
+      },
+      {
+        "pagePath": "pages/dashboard/dashboard",
+        "text": "📊 仪表盘"
+      },
+      {
+        "pagePath": "pages/control/control",
+        "text": "🎮 控制"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "⚙️ 设置"
+      }
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

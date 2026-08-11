@@ -1,0 +1,16 @@
+spi_lcd_480x320_3.50inch\cachedfont.o: ../touchgfx/generated/fonts/src/cachedfont.cpp
+spi_lcd_480x320_3.50inch\cachedfont.o: ../touchgfx/generated/fonts/include/fonts/CachedFont.hpp
+spi_lcd_480x320_3.50inch\cachedfont.o: ../touchgfx/generated/fonts/include/fonts/FontCache.hpp
+spi_lcd_480x320_3.50inch\cachedfont.o: ../middlewares/st/touchgfx/framework/include/touchgfx/Font.hpp
+spi_lcd_480x320_3.50inch\cachedfont.o: ../middlewares/st/touchgfx/framework/include/touchgfx/Unicode.hpp
+spi_lcd_480x320_3.50inch\cachedfont.o: D:\app\keil\ARM\ARMCC\Bin\..\include\stdarg.h
+spi_lcd_480x320_3.50inch\cachedfont.o: ../middlewares/st/touchgfx/framework/include/touchgfx/hal/Types.hpp
+spi_lcd_480x320_3.50inch\cachedfont.o: D:\app\keil\ARM\ARMCC\Bin\..\include\assert.h
+spi_lcd_480x320_3.50inch\cachedfont.o: D:\app\keil\ARM\ARMCC\Bin\..\include\stdint.h
+spi_lcd_480x320_3.50inch\cachedfont.o: ../middlewares/st/touchgfx/framework/include/touchgfx/hal/Config.hpp
+spi_lcd_480x320_3.50inch\cachedfont.o: ../middlewares/st/touchgfx/framework/include/touchgfx/TypedText.hpp
+spi_lcd_480x320_3.50inch\cachedfont.o: ../middlewares/st/touchgfx/framework/include/touchgfx/Texts.hpp
+spi_lcd_480x320_3.50inch\cachedfont.o: ../touchgfx/generated/fonts/include/fonts/ApplicationFontProvider.hpp
+spi_lcd_480x320_3.50inch\cachedfont.o: ../middlewares/st/touchgfx/framework/include/touchgfx/FontManager.hpp
+spi_lcd_480x320_3.50inch\cachedfont.o: ../touchgfx/generated/fonts/include/fonts/GeneratedFont.hpp
+spi_lcd_480x320_3.50inch\cachedfont.o: ../middlewares/st/touchgfx/framework/include/touchgfx/ConstFont.hpp

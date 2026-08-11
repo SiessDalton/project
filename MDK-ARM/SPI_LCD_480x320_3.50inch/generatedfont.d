@@ -1,0 +1,13 @@
+spi_lcd_480x320_3.50inch\generatedfont.o: ../touchgfx/generated/fonts/src/generatedfont.cpp
+spi_lcd_480x320_3.50inch\generatedfont.o: ../touchgfx/generated/fonts/include/fonts/GeneratedFont.hpp
+spi_lcd_480x320_3.50inch\generatedfont.o: ../middlewares/st/touchgfx/framework/include/touchgfx/ConstFont.hpp
+spi_lcd_480x320_3.50inch\generatedfont.o: ../middlewares/st/touchgfx/framework/include/touchgfx/Font.hpp
+spi_lcd_480x320_3.50inch\generatedfont.o: ../middlewares/st/touchgfx/framework/include/touchgfx/Unicode.hpp
+spi_lcd_480x320_3.50inch\generatedfont.o: D:\app\keil\ARM\ARMCC\Bin\..\include\stdarg.h
+spi_lcd_480x320_3.50inch\generatedfont.o: ../middlewares/st/touchgfx/framework/include/touchgfx/hal/Types.hpp
+spi_lcd_480x320_3.50inch\generatedfont.o: D:\app\keil\ARM\ARMCC\Bin\..\include\assert.h
+spi_lcd_480x320_3.50inch\generatedfont.o: D:\app\keil\ARM\ARMCC\Bin\..\include\stdint.h
+spi_lcd_480x320_3.50inch\generatedfont.o: ../middlewares/st/touchgfx/framework/include/touchgfx/hal/Config.hpp
+spi_lcd_480x320_3.50inch\generatedfont.o: ../touchgfx/generated/fonts/include/fonts/CompressedFontCache.hpp
+spi_lcd_480x320_3.50inch\generatedfont.o: D:\app\keil\ARM\ARMCC\Bin\..\include\math.h
+spi_lcd_480x320_3.50inch\generatedfont.o: D:\app\keil\ARM\ARMCC\Bin\..\include\stddef.h

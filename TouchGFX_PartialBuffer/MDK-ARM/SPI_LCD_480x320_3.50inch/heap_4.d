@@ -1,0 +1,14 @@
+spi_lcd_480x320_3.50inch\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c
+spi_lcd_480x320_3.50inch\heap_4.o: D:\app\keil\ARM\ARMCC\Bin\..\include\stdlib.h
+spi_lcd_480x320_3.50inch\heap_4.o: D:\app\keil\ARM\ARMCC\Bin\..\include\string.h
+spi_lcd_480x320_3.50inch\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
+spi_lcd_480x320_3.50inch\heap_4.o: D:\app\keil\ARM\ARMCC\Bin\..\include\stddef.h
+spi_lcd_480x320_3.50inch\heap_4.o: D:\app\keil\ARM\ARMCC\Bin\..\include\stdint.h
+spi_lcd_480x320_3.50inch\heap_4.o: ../Core/Inc/FreeRTOSConfig.h
+spi_lcd_480x320_3.50inch\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
+spi_lcd_480x320_3.50inch\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
+spi_lcd_480x320_3.50inch\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h
+spi_lcd_480x320_3.50inch\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h
+spi_lcd_480x320_3.50inch\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h
+spi_lcd_480x320_3.50inch\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/task.h
+spi_lcd_480x320_3.50inch\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/list.h

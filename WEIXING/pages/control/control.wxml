@@ -1,0 +1,82 @@
+<!-- control.wxml - 设备控制 -->
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">🎮 设备控制</text>
+    <text class="page-subtitle">屏幕导航 · 语音命令 · 外设控制</text>
+  </view>
+
+  <view wx:if="{{!connected}}" class="empty-state">
+    <view class="empty-state-icon">📡</view>
+    <text class="empty-state-text">请先在首页连接设备</text>
+  </view>
+
+  <view wx:if="{{connected}}">
+    <!-- 屏幕导航 (ASRPRO Screen Commands) -->
+    <view class="card">
+      <text class="card-title">📱 屏幕导航</text>
+      <text class="text-muted" style="font-size:20rpx">对应 ASRPRO_ScreenCmd (USART3 语音模块)</text>
+      <view class="grid-2 mt-16">
+        <view class="ctrl-btn {{lastCmd === 'HOME' ? 'active' : ''}}" bindtap="sendCmd" data-cmd="HOME">
+          <text class="ctrl-icon">🏠</text>
+          <text class="ctrl-label">返回主页</text>
+          <text class="ctrl-screen">HomeScreen</text>
+        </view>
+        <view class="ctrl-btn {{lastCmd === 'STUDY' ? 'active' : ''}}" bindtap="sendCmd" data-cmd="STUDY">
+          <text class="ctrl-icon">🎯</text>
+          <text class="ctrl-label">专注模式</text>
+          <text class="ctrl-screen">HomeScreen_1</text>
+        </view>
+        <view class="ctrl-btn {{lastCmd === 'SLEEP' ? 'active' : ''}}" bindtap="sendCmd" data-cmd="SLEEP">
+          <text class="ctrl-icon">🌙</text>
+          <text class="ctrl-label">助眠模式</text>
+          <text class="ctrl-screen">HomeScreen_2</text>
+        </view>
+        <view class="ctrl-btn {{lastCmd === 'TIMER' ? 'active' : ''}}" bindtap="sendCmd" data-cmd="TIMER">
+          <text class="ctrl-icon">⏱️</text>
+          <text class="ctrl-label">定时器</text>
+          <text class="ctrl-screen">HomeScreen_1</text>
+        </view>
+        <view class="ctrl-btn {{lastCmd === 'MORE' ? 'active' : ''}}" bindtap="sendCmd" data-cmd="MORE">
+          <text class="ctrl-icon">➕</text>
+          <text class="ctrl-label">更多功能</text>
+          <text class="ctrl-screen">Screen1</text>
+        </view>
+        <view class="ctrl-btn {{lastCmd === 'TEMP' ? 'active' : ''}}" bindtap="sendCmd" data-cmd="TEMP">
+          <text class="ctrl-icon">🌡️</text>
+          <text class="ctrl-label">温度页面</text>
+          <text class="ctrl-screen">Screen2</text>
+        </view>
+        <view class="ctrl-btn {{lastCmd === 'HLTH' ? 'active' : ''}}" bindtap="sendCmd" data-cmd="HLTH">
+          <text class="ctrl-icon">❤️</text>
+          <text class="ctrl-label">健康检测</text>
+          <text class="ctrl-screen">Screen3</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 亮度与传感器控制 -->
+    <view class="card">
+      <text class="card-title">💡 亮度与传感器</text>
+      <view class="grid-2 mt-16">
+        <view class="ctrl-btn {{lastCmd === 'BRON' ? 'active' : ''}}" bindtap="sendCmd" data-cmd="BRON">
+          <text class="ctrl-icon">☀️</text>
+          <text class="ctrl-label">自动亮度开</text>
+        </view>
+        <view class="ctrl-btn {{lastCmd === 'BROF' ? 'active' : ''}}" bindtap="sendCmd" data-cmd="BROF">
+          <text class="ctrl-icon">🌑</text>
+          <text class="ctrl-label">自动亮度关</text>
+        </view>
+      </view>
+
+    </view>
+
+    <!-- 最近命令 -->
+    <view class="card" wx:if="{{lastCmd}}">
+      <text class="card-title">📋 最近命令</text>
+      <view class="mt-8">
+        <text class="text-primary">CMD: {{lastCmd}}</text>
+        <text class="text-muted" style="margin-left:16rpx">{{lastResult}}</text>
+      </view>
+    </view>
+  </view>
+</view>

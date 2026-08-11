@@ -1,0 +1,13 @@
+spi_lcd_480x320_3.50inch\typedtextdatabase.o: ../touchgfx/generated/texts/src/typedtextdatabase.cpp
+spi_lcd_480x320_3.50inch\typedtextdatabase.o: ../middlewares/st/touchgfx/framework/include/touchgfx/TypedText.hpp
+spi_lcd_480x320_3.50inch\typedtextdatabase.o: ../middlewares/st/touchgfx/framework/include/touchgfx/Font.hpp
+spi_lcd_480x320_3.50inch\typedtextdatabase.o: ../middlewares/st/touchgfx/framework/include/touchgfx/Unicode.hpp
+spi_lcd_480x320_3.50inch\typedtextdatabase.o: D:\app\keil\ARM\ARMCC\Bin\..\include\stdarg.h
+spi_lcd_480x320_3.50inch\typedtextdatabase.o: ../middlewares/st/touchgfx/framework/include/touchgfx/hal/Types.hpp
+spi_lcd_480x320_3.50inch\typedtextdatabase.o: D:\app\keil\ARM\ARMCC\Bin\..\include\assert.h
+spi_lcd_480x320_3.50inch\typedtextdatabase.o: D:\app\keil\ARM\ARMCC\Bin\..\include\stdint.h
+spi_lcd_480x320_3.50inch\typedtextdatabase.o: ../middlewares/st/touchgfx/framework/include/touchgfx/hal/Config.hpp
+spi_lcd_480x320_3.50inch\typedtextdatabase.o: ../middlewares/st/touchgfx/framework/include/touchgfx/Texts.hpp
+spi_lcd_480x320_3.50inch\typedtextdatabase.o: ../touchgfx/generated/fonts/include/fonts/GeneratedFont.hpp
+spi_lcd_480x320_3.50inch\typedtextdatabase.o: ../middlewares/st/touchgfx/framework/include/touchgfx/ConstFont.hpp
+spi_lcd_480x320_3.50inch\typedtextdatabase.o: ../touchgfx/generated/texts/include/texts/TypedTextDatabase.hpp

@@ -1,0 +1,955 @@
+{
+  "Application": {
+    "Screens": [
+      {
+        "Name": "HomeScreen",
+        "Components": [
+          {
+            "Type": "ScalableImage",
+            "Name": "background",
+            "Width": 480,
+            "Height": 320,
+            "Filename": "__generated\\alternate_theme_images_backgrounds_1024x600_lines.png",
+            "ScalingAlgorithm": "Nearest-neighbor"
+          },
+          {
+            "Type": "AnimatedImage",
+            "Name": "animation",
+            "X": 140,
+            "Y": 60,
+            "Width": 200,
+            "Height": 200,
+            "FileNameFirst": "video_20260527_194610-00001.png",
+            "FileNameLast": "video_20260527_194610-00016.png",
+            "UpdateTicksInterval": 100,
+            "StartOnLoad": true,
+            "ReverseEnabled": true,
+            "LoopEnabled": true
+          },
+          {
+            "Type": "Button",
+            "Name": "focusBtn",
+            "X": 30,
+            "Y": 260,
+            "Width": 110,
+            "Height": 32,
+            "Pressed": "btn_focus.png",
+            "Released": "btn_focus.png"
+          },
+          {
+            "Type": "Button",
+            "Name": "sleepBtn",
+            "X": 185,
+            "Y": 260,
+            "Width": 110,
+            "Height": 32,
+            "Pressed": "btn_sleep.png",
+            "Released": "btn_sleep.png"
+          },
+          {
+            "Type": "Button",
+            "Name": "moreBtn",
+            "X": 340,
+            "Y": 260,
+            "Width": 110,
+            "Height": 32,
+            "Pressed": "btn_more.png",
+            "Released": "btn_more.png"
+          },
+          {
+            "Type": "Container",
+            "Name": "statusBar",
+            "Width": 480,
+            "Height": 30,
+            "Components": []
+          },
+          {
+            "Type": "TextArea",
+            "Name": "timeText",
+            "X": 10,
+            "Y": 7,
+            "Width": 40,
+            "Height": 15,
+            "TextId": "__SingleUse_342Y",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
+            "AutoSize": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "dateText",
+            "X": 69,
+            "Y": 6,
+            "Width": 87,
+            "Height": 17,
+            "TextId": "__SingleUse_YM8G",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 18,
+              "Green": 1,
+              "Blue": 1
+            },
+            "AutoSize": true
+          },
+          {
+            "Type": "Image",
+            "Name": "weatherIcon",
+            "X": 295,
+            "Y": 6,
+            "Width": 19,
+            "Height": 18,
+            "RelativeFilename": "weather_icon.png"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "weatherText",
+            "X": 327,
+            "Y": 7,
+            "Width": 48,
+            "Height": 17,
+            "TextId": "__SingleUse_8729",
+            "TextRotation": "0",
+            "AutoSize": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "batteryText",
+            "X": 443,
+            "Y": 7,
+            "Width": 37,
+            "Height": 17,
+            "TextId": "__SingleUse_OMLD",
+            "TextRotation": "0",
+            "AutoSize": true
+          },
+          {
+            "Type": "Image",
+            "Name": "batteryIcon",
+            "X": 422,
+            "Y": 10,
+            "Width": 21,
+            "Height": 10,
+            "RelativeFilename": "battery_full.png"
+          }
+        ],
+        "Interactions": [
+          {
+            "InteractionName": "Go_Screen1",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "moreBtn"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionNone",
+              "ActionComponent": "Screen1"
+            }
+          }
+        ]
+      },
+      {
+        "Name": "HomeScreen_1",
+        "Components": [
+          {
+            "Type": "TextArea",
+            "Name": "focusColonText",
+            "X": 208,
+            "Y": 85,
+            "Width": 26,
+            "Height": 25,
+            "TextId": "__SingleUse_O8VN",
+            "TextRotation": "0",
+            "AutoSize": true
+          },
+          {
+            "Type": "ScalableImage",
+            "Name": "background",
+            "Width": 480,
+            "Height": 320,
+            "Filename": "__generated\\alternate_theme_images_backgrounds_320x240_rays.png",
+            "ScalingAlgorithm": "Nearest-neighbor"
+          },
+          {
+            "Type": "ScalableImage",
+            "Name": "focusAdjustImg",
+            "X": 161,
+            "Y": 160,
+            "Width": 158,
+            "Height": 44,
+            "Filename": "focus_time_adjust.png",
+            "ScalingAlgorithm": "Nearest-neighbor"
+          },
+          {
+            "Type": "Container",
+            "Name": "statusBar",
+            "Width": 480,
+            "Height": 30,
+            "Components": []
+          },
+          {
+            "Type": "TextArea",
+            "Name": "timeText",
+            "X": 10,
+            "Y": 7,
+            "Width": 40,
+            "Height": 15,
+            "TextId": "__SingleUse_UMJO",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
+            "AutoSize": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "dateText",
+            "X": 69,
+            "Y": 6,
+            "Width": 87,
+            "Height": 17,
+            "TextId": "__SingleUse_9CJY",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 18,
+              "Green": 1,
+              "Blue": 1
+            },
+            "AutoSize": true
+          },
+          {
+            "Type": "Image",
+            "Name": "weatherIcon",
+            "X": 295,
+            "Y": 6,
+            "Width": 19,
+            "Height": 18,
+            "RelativeFilename": "weather_icon.png"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "weatherText",
+            "X": 327,
+            "Y": 7,
+            "Width": 48,
+            "Height": 17,
+            "TextId": "__SingleUse_EUXK",
+            "TextRotation": "0",
+            "AutoSize": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "batteryText",
+            "X": 443,
+            "Y": 7,
+            "Width": 37,
+            "Height": 17,
+            "TextId": "__SingleUse_GVFU",
+            "TextRotation": "0",
+            "AutoSize": true
+          },
+          {
+            "Type": "Image",
+            "Name": "batteryIcon",
+            "X": 422,
+            "Y": 10,
+            "Width": 21,
+            "Height": 10,
+            "RelativeFilename": "battery_full.png"
+          },
+          {
+            "Type": "Image",
+            "Name": "focusRingImg",
+            "X": 186,
+            "Y": 51,
+            "Width": 108,
+            "Height": 109,
+            "RelativeFilename": "focus_ring.png"
+          },
+          {
+            "Type": "Button",
+            "Name": "focusPlusBtn",
+            "X": 276,
+            "Y": 168,
+            "Width": 28,
+            "Height": 29,
+            "Pressed": "focus_adjust_btn_plus.png",
+            "Released": "focus_adjust_btn_plus.png"
+          },
+          {
+            "Type": "Button",
+            "Name": "focusMinusBtn",
+            "X": 180,
+            "Y": 168,
+            "Width": 28,
+            "Height": 29,
+            "Pressed": "focus_adjust_btn_minus.png",
+            "Released": "focus_adjust_btn_minus.png"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "focusMottoText",
+            "X": 173,
+            "Y": 211,
+            "Width": 135,
+            "Height": 19,
+            "TextId": "__SingleUse_7L23",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
+            "AutoSize": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "focusTimeSepText",
+            "X": 237,
+            "Y": 85,
+            "Width": 6,
+            "Height": 25,
+            "TextId": "__SingleUse_UWGU",
+            "TextRotation": "0",
+            "AutoSize": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "focusSecLabel",
+            "X": 237,
+            "Y": 173,
+            "Width": 30,
+            "Height": 19,
+            "TextId": "__SingleUse_MRNE",
+            "TextRotation": "0",
+            "AutoSize": true
+          },
+          {
+            "Type": "Button",
+            "Name": "focusResetBtn",
+            "X": 254,
+            "Y": 239,
+            "Width": 80,
+            "Height": 31,
+            "Pressed": "focus_btn_reset.png",
+            "Released": "focus_btn_reset.png"
+          },
+          {
+            "Type": "Button",
+            "Name": "focusReturnBtn",
+            "X": 208,
+            "Y": 270,
+            "Width": 60,
+            "Height": 24,
+            "Pressed": "sleep_return_btn.png",
+            "Released": "sleep_return_btn.png"
+          },
+          {
+            "Type": "ToggleButton",
+            "Name": "focusStartBtn",
+            "X": 146,
+            "Y": 239,
+            "Width": 80,
+            "Height": 31,
+            "Pressed": "focus_btn_pause.png",
+            "Released": "focus_btn_start.png"
+          }
+        ],
+        "Interactions": []
+      },
+      {
+        "Name": "HomeScreen_2",
+        "Components": [
+          {
+            "Type": "ScalableImage",
+            "Name": "background",
+            "Width": 480,
+            "Height": 320,
+            "Filename": "__generated\\alternate_theme_images_backgrounds_320x240_shattered_rain_dark.png",
+            "ScalingAlgorithm": "Nearest-neighbor"
+          },
+          {
+            "Type": "Button",
+            "Name": "sleepPlayBtn",
+            "X": 152,
+            "Y": 237,
+            "Width": 72,
+            "Height": 28,
+            "Pressed": "sleep_btn_play.png",
+            "Released": "sleep_btn_play.png"
+          },
+          {
+            "Type": "Button",
+            "Name": "sleepStopBtn",
+            "X": 260,
+            "Y": 237,
+            "Width": 72,
+            "Height": 28,
+            "Pressed": "sleep_btn_stop.png",
+            "Released": "sleep_btn_stop.png"
+          },
+          {
+            "Type": "Image",
+            "Name": "sleepMoonIcon",
+            "X": 220,
+            "Y": 14,
+            "Width": 40,
+            "Height": 37,
+            "RelativeFilename": "sleep_moon_icon.png"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "sleepTitleText",
+            "X": 176,
+            "Y": 51,
+            "Width": 118,
+            "Height": 56,
+            "TextId": "__SingleUse_LCG1",
+            "TextRotation": "0",
+            "AutoSize": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "sleepSubtitleText",
+            "X": 224,
+            "Y": 79,
+            "Width": 35,
+            "Height": 17,
+            "TextId": "__SingleUse_CJNV",
+            "TextRotation": "0",
+            "AutoSize": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "sleepNoiseLabel",
+            "X": 204,
+            "Y": 107,
+            "Width": 75,
+            "Height": 17,
+            "TextId": "__SingleUse_27U4",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 10,
+              "Blue": 6
+            },
+            "AutoSize": true
+          },
+          {
+            "Type": "Button",
+            "Name": "button1",
+            "X": 211,
+            "Y": 278,
+            "Width": 72,
+            "Height": 29,
+            "Pressed": "focus_return_btn.png",
+            "Released": "focus_return_btn.png"
+          },
+          {
+            "Type": "ToggleButton",
+            "Name": "toggleButton1",
+            "X": 20,
+            "Y": 152,
+            "Width": 76,
+            "Height": 64,
+            "Pressed": "noise_card_white_pink.png",
+            "Released": "noise_card_white.png"
+          },
+          {
+            "Type": "ToggleButton",
+            "Name": "toggleButton2",
+            "X": 112,
+            "Y": 152,
+            "Width": 76,
+            "Height": 64,
+            "Pressed": "noise_card_pink_pink.png",
+            "Released": "noise_card_pink.png"
+          },
+          {
+            "Type": "ToggleButton",
+            "Name": "toggleButton3",
+            "X": 202,
+            "Y": 152,
+            "Width": 76,
+            "Height": 64,
+            "Pressed": "noise_card_rain_pink.png",
+            "Released": "noise_card_rain.png"
+          },
+          {
+            "Type": "ToggleButton",
+            "Name": "toggleButton4",
+            "X": 293,
+            "Y": 152,
+            "Width": 76,
+            "Height": 64,
+            "Pressed": "noise_card_waves_pink.png",
+            "Released": "noise_card_waves.png"
+          },
+          {
+            "Type": "ToggleButton",
+            "Name": "toggleButton5",
+            "X": 384,
+            "Y": 152,
+            "Width": 76,
+            "Height": 64,
+            "Pressed": "noise_card_fire_pink.png",
+            "Released": "noise_card_fire.png"
+          }
+        ],
+        "Interactions": []
+      },
+      {
+        "Name": "Screen1",
+        "Components": [
+          {
+            "Type": "ScalableImage",
+            "Name": "background",
+            "Width": 480,
+            "Height": 320,
+            "Filename": "__generated\\alternate_theme_images_backgrounds_320x240_poly.png",
+            "ScalingAlgorithm": "Nearest-neighbor"
+          },
+          {
+            "Type": "Image",
+            "Name": "autoBrightItem",
+            "X": 60,
+            "Y": 13,
+            "Width": 360,
+            "Height": 60,
+            "RelativeFilename": "more_item_auto_bright.png"
+          },
+          {
+            "Type": "ToggleButton",
+            "Name": "autoBrightToggle",
+            "X": 353,
+            "Y": 31,
+            "Width": 44,
+            "Height": 24,
+            "Pressed": "toggle_switch_on.png",
+            "Released": "toggle_switch_off.png"
+          },
+          {
+            "Type": "Button",
+            "Name": "btnBackHome",
+            "X": 43,
+            "Y": 264,
+            "Width": 110,
+            "Height": 32,
+            "Pressed": "btn_back_home_more.png",
+            "Released": "btn_back_home_more.png"
+          },
+          {
+            "Type": "Button",
+            "Name": "btnFocusMode",
+            "X": 185,
+            "Y": 264,
+            "Width": 110,
+            "Height": 32,
+            "Pressed": "btn_focus_more.png",
+            "Released": "btn_focus_more.png"
+          },
+          {
+            "Type": "Button",
+            "Name": "btnSleepMode",
+            "X": 335,
+            "Y": 264,
+            "Width": 110,
+            "Height": 32,
+            "Pressed": "btn_sleep_more.png",
+            "Released": "btn_sleep_more.png"
+          },
+          {
+            "Type": "Button",
+            "Name": "tempDetailBtn",
+            "X": 60,
+            "Y": 182,
+            "Width": 360,
+            "Height": 60,
+            "Pressed": "more_item_temp.png",
+            "Released": "more_item_temp.png"
+          },
+          {
+            "Type": "Button",
+            "Name": "healthBtn",
+            "X": 60,
+            "Y": 100,
+            "Width": 360,
+            "Height": 60,
+            "Pressed": "more_item_health_check.png",
+            "Released": "more_item_health_check.png"
+          }
+        ],
+        "Interactions": [
+          {
+            "InteractionName": "Go_Screen2",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "tempDetailBtn"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionNone",
+              "ActionComponent": "Screen2"
+            }
+          },
+          {
+            "InteractionName": "Go_Home",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "btnBackHome"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionNone",
+              "ActionComponent": "HomeScreen"
+            }
+          },
+          {
+            "InteractionName": "Go_FocusMode",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "btnFocusMode"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionNone",
+              "ActionComponent": "HomeScreen_1"
+            }
+          },
+          {
+            "InteractionName": "Go_SleepMode",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "btnSleepMode"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionNone",
+              "ActionComponent": "HomeScreen_2"
+            }
+          }
+        ]
+      },
+      {
+        "Name": "Screen2",
+        "Components": [
+          {
+            "Type": "ScalableImage",
+            "Name": "background",
+            "Width": 480,
+            "Height": 320,
+            "Filename": "black_bg_480x320.png",
+            "ScalingAlgorithm": "Nearest-neighbor"
+          },
+          {
+            "Type": "Button",
+            "Name": "btnBackMore",
+            "X": 91,
+            "Y": 273,
+            "Width": 110,
+            "Height": 32,
+            "Pressed": "btn_back_more_temp.png",
+            "Released": "btn_back_more_temp.png"
+          },
+          {
+            "Type": "Button",
+            "Name": "btnBackHome",
+            "X": 267,
+            "Y": 273,
+            "Width": 110,
+            "Height": 32,
+            "Pressed": "btn_back_home_more.png",
+            "Released": "btn_back_home_more.png"
+          },
+          {
+            "Type": "Image",
+            "Name": "tempGlowRing",
+            "X": 39,
+            "Y": 30,
+            "Width": 201,
+            "Height": 200,
+            "RelativeFilename": "temp_glow_ring.png"
+          },
+          {
+            "Type": "Image",
+            "Name": "gasCard",
+            "X": 267,
+            "Y": 125,
+            "Width": 160,
+            "Height": 59,
+            "RelativeFilename": "temp_card_gas.png"
+          },
+          {
+            "Type": "Image",
+            "Name": "humidityCard",
+            "X": 267,
+            "Y": 53,
+            "Width": 160,
+            "Height": 59,
+            "RelativeFilename": "temp_card_humidity.png"
+          },
+          {
+            "Type": "Image",
+            "Name": "statusCard",
+            "X": 267,
+            "Y": 196,
+            "Width": 96,
+            "Height": 38,
+            "RelativeFilename": "temp_status_card.png"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "tempValueText",
+            "X": 73,
+            "Y": 112,
+            "Width": 111,
+            "Height": 61,
+            "TextId": "__SingleUse_FATK",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 250,
+              "Green": 245,
+              "Blue": 245
+            },
+            "AutoSize": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "humidityValueText",
+            "X": 322,
+            "Y": 82,
+            "Width": 14,
+            "Height": 14,
+            "TextId": "__SingleUse_TXUC",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
+            "AutoSize": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "gasValueText",
+            "X": 322,
+            "Y": 154,
+            "Width": 21,
+            "Height": 14,
+            "TextId": "__SingleUse_RJIV",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
+            "AutoSize": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "statusText",
+            "X": 303,
+            "Y": 209,
+            "Width": 24,
+            "Height": 13,
+            "TextId": "__SingleUse_LTYR",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 245,
+              "Green": 147,
+              "Blue": 147
+            },
+            "AutoSize": true
+          },
+          {
+            "Type": "Button",
+            "Name": "refresh",
+            "X": 371,
+            "Y": 203,
+            "Width": 56,
+            "Height": 24,
+            "Pressed": "temp_refresh_btn.png",
+            "Released": "temp_refresh_btn.png"
+          }
+        ],
+        "Interactions": [
+          {
+            "InteractionName": "Go_Home",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "btnBackHome"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionNone",
+              "ActionComponent": "HomeScreen"
+            }
+          },
+          {
+            "InteractionName": "Go_Screen1",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "btnBackMore"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionNone",
+              "ActionComponent": "Screen1"
+            }
+          }
+        ]
+      },
+      {
+        "Name": "Screen3",
+        "Components": [
+          {
+            "Type": "Image",
+            "Name": "backgroundImg",
+            "Width": 480,
+            "Height": 320,
+            "RelativeFilename": "black_bg_480x320.png"
+          },
+          {
+            "Type": "Image",
+            "Name": "healthRingImg",
+            "X": 30,
+            "Y": 42,
+            "Width": 201,
+            "Height": 200,
+            "RelativeFilename": "health_glow_ring.png"
+          },
+          {
+            "Type": "ToggleButton",
+            "Name": "postureToggle",
+            "X": 264,
+            "Y": 33,
+            "Width": 180,
+            "Height": 101,
+            "Pressed": "health_card_posture_on.png",
+            "Released": "health_card_posture_off.png"
+          },
+          {
+            "Type": "ToggleButton",
+            "Name": "fatigueToggle",
+            "X": 264,
+            "Y": 148,
+            "Width": 180,
+            "Height": 101,
+            "Pressed": "health_card_fatigue_on.png",
+            "Released": "health_card_fatigue_off.png"
+          },
+          {
+            "Type": "Button",
+            "Name": "btnBackMore",
+            "X": 75,
+            "Y": 269,
+            "Width": 110,
+            "Height": 32,
+            "Pressed": "btn_back_more_health.png",
+            "Released": "btn_back_more_health.png"
+          },
+          {
+            "Type": "Button",
+            "Name": "btnBackHome",
+            "X": 291,
+            "Y": 269,
+            "Width": 110,
+            "Height": 32,
+            "Pressed": "btn_back_home_health.png",
+            "Released": "btn_back_home_health.png"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "postureValueText",
+            "X": 276,
+            "Y": 96,
+            "Width": 28,
+            "Height": 19,
+            "TextId": "__SingleUse_RQXX",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
+            "AutoSize": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "fatigueValueText",
+            "X": 276,
+            "Y": 211,
+            "Width": 28,
+            "Height": 19,
+            "TextId": "__SingleUse_WHOI",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
+            "AutoSize": true
+          }
+        ],
+        "Interactions": []
+      }
+    ],
+    "CustomContainerDefinitions": [],
+    "Name": "MyApplication",
+    "Resolution": {
+      "Width": 480,
+      "Height": 320
+    },
+    "SelectedColorDepth": 16,
+    "StartupScreenName": "HomeScreen",
+    "SelectedStartupLanguage": "GB",
+    "TouchGfxPath": "../Middlewares/ST/touchgfx",
+    "UIPath": ".",
+    "AvailableColorDepths": [
+      16
+    ],
+    "AvailableLCDs": {
+      "16": "LCD16bpp"
+    },
+    "AvailableSections": [
+      "ExtFlashSection",
+      "IntFlashSection"
+    ],
+    "AvailableResolutions": [
+      {
+        "Width": 480,
+        "Height": 320
+      }
+    ],
+    "PhysicalButtons": [],
+    "FrameworkFeatures": {
+      "LCD16bpp": {
+        "Id": "LCD16bpp",
+        "IsEnabled": true
+      }
+    },
+    "GenerateAssetsCommand": "make -f simulator/gcc/Makefile assets -j8",
+    "PostGenerateCommand": "touchgfx update_project --project-file=simulator/msvs/Application.vcxproj",
+    "PostGenerateTargetCommand": "touchgfx update_project",
+    "CompileSimulatorCommand": "make -f simulator/gcc/Makefile -j8",
+    "RunSimulatorCommand": "build\\bin\\simulator.exe",
+    "LandscapeSkinX": 0,
+    "LandscapeSkinY": 0,
+    "PortraitSkinX": 0,
+    "PortraitSkinY": 0,
+    "DisplayOrientation": "Landscape",
+    "Family": "STM32H7",
+    "SubFamily": "STM32H743/753",
+    "Toolchain": "MDK-ARM V5.32",
+    "Platform": "m7",
+    "ProjectFile": "../SPI_LCD_480x320_3.50inch.ioc",
+    "OptionalComponentsRoot": "../Middlewares/ST/touchgfx_components",
+    "OptionalComponents": [],
+    "AdditionalFeatures": []
+  },
+  "Version": "4.25.0"
+}

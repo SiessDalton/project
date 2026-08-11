@@ -1,0 +1,10 @@
+/* health.wxss */
+
+.probability-ring {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 40rpx 0;
+}
+.ring-value { font-size: 80rpx; font-weight: 700; }
+.ring-label { font-size: 24rpx; color: var(--text-muted); margin-top: 8rpx; }
+
+.refresh-btn { text-align: center; padding: 32rpx; }

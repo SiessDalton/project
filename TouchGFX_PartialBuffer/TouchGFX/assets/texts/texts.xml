@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextDatabase xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="texts.xsd" Version="4.25.0">
+  <Languages>
+    <Language Id="GB" />
+  </Languages>
+  <Texts>
+    <TextGroup Id="Group1" />
+    <TextGroup Id="Unsorted">
+      <Text Id="__SingleUse_WHOI" Alignment="Center" TypographyId="Typography_03">
+        <Translation Language="GB">——</Translation>
+      </Text>
+      <Text Id="__SingleUse_RQXX" Alignment="Center" TypographyId="Typography_03">
+        <Translation Language="GB">——</Translation>
+      </Text>
+      <Text Id="__SingleUse_LTYR" Alignment="Left" TypographyId="Typography_07">
+        <Translation Language="GB">安全</Translation>
+      </Text>
+      <Text Id="__SingleUse_RJIV" Alignment="Left" TypographyId="Typography_06">
+        <Translation Language="GB">169</Translation>
+      </Text>
+      <Text Id="__SingleUse_TXUC" Alignment="Left" TypographyId="Typography_06">
+        <Translation Language="GB">78</Translation>
+      </Text>
+      <Text Id="__SingleUse_FATK" Alignment="Left" TypographyId="Typography_05">
+        <Translation Language="GB">25.6</Translation>
+      </Text>
+      <Text Id="__SingleUse_27U4" Alignment="Left" TypographyId="Typography_01">
+        <Translation Language="GB">选择白噪声</Translation>
+      </Text>
+      <Text Id="__SingleUse_CJNV" Alignment="Left" TypographyId="Typography_01">
+        <Translation Language="GB">11:00</Translation>
+      </Text>
+      <Text Id="__SingleUse_LCG1" Alignment="Left" TypographyId="Typography_04">
+        <Translation Language="GB">助 眠 模 式&#10;</Translation>
+      </Text>
+      <Text Id="__SingleUse_MRNE" Alignment="Left" TypographyId="Typography_03">
+        <Translation Language="GB">分钟</Translation>
+      </Text>
+      <Text Id="__SingleUse_UWGU" Alignment="Left" TypographyId="Typography_02">
+        <Translation Language="GB">:</Translation>
+      </Text>
+      <Text Id="__SingleUse_O8VN" Alignment="Left" TypographyId="Typography_02">
+        <Translation Language="GB">15</Translation>
+      </Text>
+      <Text Id="__Digits_0123456789" Alignment="Left" TypographyId="Typography_02">
+        <Translation Language="GB">0123456789</Translation>
+      </Text>
+      <Text Id="__Digits_0123456789_Small" Alignment="Left" TypographyId="Typography_03">
+        <Translation Language="GB">0123456789</Translation>
+      </Text>
+      <Text Id="__SingleUse_WildMin" Alignment="Left" TypographyId="Typography_02">
+        <Translation Language="GB">&lt;&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_WildSec" Alignment="Left" TypographyId="Typography_02">
+        <Translation Language="GB">&lt;&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_WildMinSet" Alignment="Left" TypographyId="Typography_03">
+        <Translation Language="GB">&lt;&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_7L23" Alignment="Left" TypographyId="Typography_03">
+        <Translation Language="GB">保持专注，远离干扰</Translation>
+      </Text>
+      <Text Id="__SingleUse_GVFU" Alignment="Left" TypographyId="Typography_01">
+        <Translation Language="GB">100%</Translation>
+      </Text>
+      <Text Id="__SingleUse_EUXK" Alignment="Left" TypographyId="Typography_01">
+        <Translation Language="GB">晴 28°C</Translation>
+      </Text>
+      <Text Id="__SingleUse_9CJY" Alignment="Left" TypographyId="Typography_01">
+        <Translation Language="GB">6月20日 周六</Translation>
+      </Text>
+      <Text Id="__SingleUse_UMJO" Alignment="Left" TypographyId="Typography_00">
+        <Translation Language="GB">11:00</Translation>
+      </Text>
+      <Text Id="__SingleUse_OMLD" Alignment="Left" TypographyId="Typography_01">
+        <Translation Language="GB">100%</Translation>
+      </Text>
+      <Text Id="__SingleUse_8729" Alignment="Left" TypographyId="Typography_01">
+        <Translation Language="GB">晴 28°C</Translation>
+      </Text>
+      <Text Id="__SingleUse_YM8G" Alignment="Left" TypographyId="Typography_01">
+        <Translation Language="GB">6月20日 周六</Translation>
+      </Text>
+      <Text Id="__SingleUse_342Y" Alignment="Left" TypographyId="Typography_00">
+        <Translation Language="GB">11:00</Translation>
+      </Text>
+      <Text Id="__SingleUse_TimeWild" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">&lt;&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_TimeHour" Alignment="Left" TypographyId="Typography_01">
+        <Translation Language="GB">&lt;&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_TimeMin" Alignment="Left" TypographyId="Typography_01">
+        <Translation Language="GB">&lt;&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_TimeColon" Alignment="Left" TypographyId="Typography_00">
+        <Translation Language="GB">:</Translation>
+      </Text>
+      <Text Id="__SingleUse_DateWild" Alignment="Left" TypographyId="Typography_01">
+        <Translation Language="GB">&lt;&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_WeatherWild" Alignment="Left" TypographyId="Typography_01">
+        <Translation Language="GB">&lt;&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_TempNum" Alignment="Left" TypographyId="Typography_01">
+        <Translation Language="GB">&lt;&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_DateNum" Alignment="Left" TypographyId="Typography_01">
+        <Translation Language="GB">&lt;&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_WeekdayCN" Alignment="Left" TypographyId="Typography_01">
+        <Translation Language="GB">&lt;&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_LblYue" Alignment="Left" TypographyId="Typography_01">
+        <Translation Language="GB">月</Translation>
+      </Text>
+      <Text Id="__SingleUse_LblRi" Alignment="Left" TypographyId="Typography_01">
+        <Translation Language="GB">日</Translation>
+      </Text>
+      <Text Id="__SingleUse_LblZhou" Alignment="Left" TypographyId="Typography_01">
+        <Translation Language="GB">周</Translation>
+      </Text>
+      <Text Id="__SingleUse_LblC" Alignment="Left" TypographyId="Typography_01">
+        <Translation Language="GB">°C</Translation>
+      </Text>
+      <Text Id="__FontChars_Weekday" Alignment="Left" TypographyId="Typography_01">
+        <Translation Language="GB">一二三四五六大小时雷雪雾阴多云雨</Translation>
+      </Text>
+      <Text Id="__FontChars_Digits" Alignment="Left" TypographyId="Typography_01">
+        <Translation Language="GB">0123456789</Translation>
+      </Text>
+      <Text Id="__SingleUse_TempWild" Alignment="Left" TypographyId="Typography_05">
+        <Translation Language="GB">&lt;&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_GasWild" Alignment="Left" TypographyId="Typography_06">
+        <Translation Language="GB">&lt;&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_HumWild" Alignment="Left" TypographyId="Typography_06">
+        <Translation Language="GB">&lt;&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_StatusWild" Alignment="Center" TypographyId="Typography_07">
+        <Translation Language="GB">&lt;&gt;</Translation>
+      </Text>
+      <Text Id="__FontChars_Screen2" Alignment="Left" TypographyId="Typography_05">
+        <Translation Language="GB">0123456789.</Translation>
+      </Text>
+      <Text Id="__FontChars_Screen2_Small" Alignment="Left" TypographyId="Typography_06">
+        <Translation Language="GB">0123456789</Translation>
+      </Text>
+      <Text Id="__FontChars_Screen2_Status" Alignment="Left" TypographyId="Typography_07">
+        <Translation Language="GB">安全警告危险</Translation>
+      </Text>
+      <Text Id="__SingleUse_PostureWild" Alignment="Center" TypographyId="Typography_03">
+        <Translation Language="GB">&lt;&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_FatigueWild" Alignment="Center" TypographyId="Typography_03">
+        <Translation Language="GB">&lt;&gt;</Translation>
+      </Text>
+      <Text Id="__FontChars_Screen3" Alignment="Left" TypographyId="Typography_03">
+        <Translation Language="GB">正常驼背距离过近远疲劳睡眠清醒</Translation>
+      </Text>
+    </TextGroup>
+  </Texts>
+  <Typographies>
+    <Typography Id="Default" Font="verdana.ttf" Size="20" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
+    <Typography Id="Large" Font="verdana.ttf" Size="40" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
+    <Typography Id="Small" Font="verdana.ttf" Size="10" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
+    <Typography Id="Typography_00" Font="SourceHanSansSC-Medium.otf" Size="15" Bpp="4" IsVector="no" Direction="RTL" FallbackCharacter="?" />
+    <Typography Id="Typography_01" Font="SourceHanSansSC-ExtraLight.otf" Size="15" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
+    <Typography Id="Typography_02" Font="SourceHanSansSC-ExtraLight.otf" Size="25" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
+    <Typography Id="Typography_03" Font="SourceHanSansSC-Heavy.otf" Size="15" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
+    <Typography Id="Typography_04" Font="SourceHanSansSC-Bold.otf" Size="25" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
+    <Typography Id="Typography_05" Font="SourceHanSansSC-Light.otf" Size="60" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
+    <Typography Id="Typography_06" Font="SourceHanSansSC-Light.otf" Size="14" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
+    <Typography Id="Typography_07" Font="SourceHanSansSC-Light.otf" Size="12" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
+  </Typographies>
+</TextDatabase>

@@ -1,0 +1,225 @@
+<!-- settings.wxml - 参数设置页：展示所有STM32项目参数 -->
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">⚙️ 参数设置</text>
+    <text class="page-subtitle">STM32H743 项目配置参数查看与管理</text>
+  </view>
+
+  <!-- 天气城市设置 -->
+  <view class="card">
+    <text class="card-title">🌤️ 天气城市</text>
+    <text class="text-muted" style="font-size:20rpx">先选省份再选城市，自动推送天气到设备</text>
+    <view class="list-item mt-16">
+      <text class="list-item-title">当前城市</text>
+      <text class="text-primary">{{weatherCityName}}</text>
+    </view>
+    <view style="display:flex;gap:16rpx;margin-top:16rpx;align-items:center">
+      <picker style="flex:1" mode="selector" range="{{provinceList}}" value="{{provinceIndex}}" bindchange="onProvinceSelect">
+        <view class="city-picker-btn">📍 {{provinceList[provinceIndex]}}</view>
+      </picker>
+      <picker style="flex:1" mode="selector" range="{{cityList}}" value="{{cityIndex}}" bindchange="onCitySelect">
+        <view class="city-picker-btn">🏙️ {{cityList[cityIndex]}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 设备连接信息 -->
+  <view class="card">
+    <text class="card-title">📡 设备连接</text>
+    <view class="list-item">
+      <view class="list-item-content">
+        <text class="list-item-title">连接状态</text>
+      </view>
+      <text class="{{connected ? 'text-success' : 'text-muted'}}">{{connected ? '已连接' : '未连接'}}</text>
+    </view>
+    <view class="list-item" wx:if="{{connected}}">
+      <view class="list-item-content">
+        <text class="list-item-title">设备 IP</text>
+      </view>
+      <text class="text-primary">{{deviceIP}}</text>
+    </view>
+    <view class="list-item" wx:if="{{!connected}}">
+      <input class="settings-ip-input" placeholder="输入设备IP地址"
+             value="{{deviceIP}}" bindinput="onIPInput" />
+      <button class="btn btn-primary btn-sm" bindtap="onConnect" style="margin-left:16rpx">连接</button>
+    </view>
+  </view>
+
+  <!-- 显示参数 (TouchGFXConfiguration.cpp:38) -->
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">🖥️ 显示参数</text>
+    </view>
+    <text class="text-muted" style="font-size:20rpx">来源: TouchGFXConfiguration.cpp:38</text>
+    <view class="param-grid mt-16">
+      <view class="param-item"><text class="text-muted">分辨率</text><text>480 × 320</text></view>
+      <view class="param-item"><text class="text-muted">色深</text><text>16bpp (RGB565)</text></view>
+      <view class="param-item"><text class="text-muted">LCD型号</text><text>ST7789</text></view>
+      <view class="param-item"><text class="text-muted">接口</text><text>SPI1</text></view>
+      <view class="param-item"><text class="text-muted">触摸</text><text>FT6336 (I2C1)</text></view>
+      <view class="param-item"><text class="text-muted">帧缓冲</text><text>Partial Buffer</text></view>
+    </view>
+  </view>
+
+  <!-- MCU 参数 (main.c) -->
+  <view class="card">
+    <text class="card-title">🔲 MCU 参数</text>
+    <text class="text-muted" style="font-size:20rpx">来源: main.c SystemClock_Config</text>
+    <view class="param-grid mt-16">
+      <view class="param-item"><text class="text-muted">型号</text><text>STM32H743VIT6</text></view>
+      <view class="param-item"><text class="text-muted">内核</text><text>Cortex-M7</text></view>
+      <view class="param-item"><text class="text-muted">SYSCLK</text><text>480 MHz</text></view>
+      <view class="param-item"><text class="text-muted">HCLK</text><text>240 MHz</text></view>
+      <view class="param-item"><text class="text-muted">APB1/2</text><text>120 MHz</text></view>
+      <view class="param-item"><text class="text-muted">PLL</text><text>HSE×25/M5×N192/P2</text></view>
+      <view class="param-item"><text class="text-muted">电压等级</text><text>Scale0</text></view>
+      <view class="param-item"><text class="text-muted">Flash延迟</text><text>4 WS</text></view>
+    </view>
+  </view>
+
+  <!-- QSPI Flash (QSPI_Flash.h) -->
+  <view class="card">
+    <text class="card-title">💾 QSPI Flash</text>
+    <text class="text-muted" style="font-size:20rpx">来源: QSPI_Flash.h</text>
+    <view class="param-grid mt-16">
+      <view class="param-item"><text class="text-muted">型号</text><text>W25Q64</text></view>
+      <view class="param-item"><text class="text-muted">容量</text><text>8 MB</text></view>
+      <view class="param-item"><text class="text-muted">JEDEC ID</text><text>0xEF4018</text></view>
+      <view class="param-item"><text class="text-muted">页大小</text><text>256 B</text></view>
+      <view class="param-item"><text class="text-muted">映射地址</text><text>0x90000000</text></view>
+      <view class="param-item"><text class="text-muted">时钟</text><text>60 MHz</text></view>
+      <view class="param-item"><text class="text-muted">模式</text><text>Quad SPI (1-4-4)</text></view>
+    </view>
+  </view>
+
+  <!-- AI 参数 (freertos.c) -->
+  <view class="card">
+    <text class="card-title">🧠 AI 参数</text>
+    <text class="text-muted" style="font-size:20rpx">来源: freertos.c:395-397, app_x-cube-ai.h</text>
+    <view class="param-grid mt-16">
+      <view class="param-item"><text class="text-muted">模型</text><text>ld2410_person</text></view>
+      <view class="param-item"><text class="text-muted">框架</text><text>X-CUBE-AI v2.2.0</text></view>
+      <view class="param-item"><text class="text-muted">检测阈值</text><text>0.6 (60%)</text></view>
+      <view class="param-item"><text class="text-muted">唤醒次数</text><text>5 次连续</text></view>
+      <view class="param-item"><text class="text-muted">输入特征</text><text>5维 (雷达数据)</text></view>
+      <view class="param-item"><text class="text-muted">输出</text><text>1维 (概率)</text></view>
+    </view>
+  </view>
+
+  <!-- FreeRTOS 参数 -->
+  <view class="card">
+    <text class="card-title">⏱️ FreeRTOS</text>
+    <text class="text-muted" style="font-size:20rpx">来源: FreeRTOSConfig.h</text>
+    <view class="param-grid mt-16">
+      <view class="param-item"><text class="text-muted">版本</text><text>V10.6.2</text></view>
+      <view class="param-item"><text class="text-muted">Tick</text><text>1000 Hz</text></view>
+      <view class="param-item"><text class="text-muted">最大优先级</text><text>56</text></view>
+      <view class="param-item"><text class="text-muted">Heap大小</text><text>81,920 B</text></view>
+      <view class="param-item"><text class="text-muted">最小Stack</text><text>128 words</text></view>
+      <view class="param-item"><text class="text-muted">包装层</text><text>CMSIS-RTOS V2</text></view>
+    </view>
+  </view>
+
+  <!-- 传感器地址 -->
+  <view class="card">
+    <text class="card-title">📡 传感器地址</text>
+    <text class="text-muted" style="font-size:20rpx">来源: AHT20.h, BH1750.h, ld2410.h 等</text>
+    <view class="param-grid mt-16">
+      <view class="param-item"><text class="text-muted">AHT20</text><text>0x38 (I2C3)</text></view>
+      <view class="param-item"><text class="text-muted">BH1750</text><text>0x46 (SW I2C)</text></view>
+      <view class="param-item"><text class="text-muted">LD2410</text><text>F4F3F2F1 (USART2)</text></view>
+      <view class="param-item"><text class="text-muted">ASRPRO</text><text>AA..55 (USART3)</text></view>
+      <view class="param-item"><text class="text-muted">OpenMV</text><text>AABB..55 (UART7)</text></view>
+      <view class="param-item"><text class="text-muted">MQ-4</text><text>ADC1 PA4</text></view>
+    </view>
+  </view>
+
+  <!-- WiFi 配置 -->
+  <view class="card">
+    <text class="card-title">📶 WiFi 配置</text>
+    <text class="text-muted" style="font-size:20rpx">来源: ESP32C3.h</text>
+    <view class="param-grid mt-16">
+      <view class="param-item"><text class="text-muted">模块</text><text>ESP32C3</text></view>
+      <view class="param-item"><text class="text-muted">SSID</text><text>WIFI_ESP</text></view>
+      <view class="param-item"><text class="text-muted">接口</text><text>USART2 + 流控</text></view>
+      <view class="param-item"><text class="text-muted">天气API</text><text>wttr.in</text></view>
+      <view class="param-item"><text class="text-muted">时间API</text><text>worldtimeapi.org</text></view>
+      <view class="param-item"><text class="text-muted">AI模型</text><text>deepseek-reasoner</text></view>
+    </view>
+  </view>
+
+  <!-- GPIO Pinout -->
+  <view class="card">
+    <text class="card-title">🔌 GPIO 引脚 (main.h)</text>
+    <view class="param-grid mt-16">
+      <view class="param-item"><text class="text-muted">LCD CS</text><text>PE4</text></view>
+      <view class="param-item"><text class="text-muted">LCD DC</text><text>PE5</text></view>
+      <view class="param-item"><text class="text-muted">LCD RST</text><text>PE6</text></view>
+      <view class="param-item"><text class="text-muted">LCD LED</text><text>PE0</text></view>
+      <view class="param-item"><text class="text-muted">LED RGB</text><text>PC0/PC1/PC2</text></view>
+      <view class="param-item"><text class="text-muted">蜂鸣器</text><text>PA2 (TIM2)</text></view>
+      <view class="param-item"><text class="text-muted">电机</text><text>PA3 (TIM5)</text></view>
+      <view class="param-item"><text class="text-muted">触摸 CS</text><text>PA0</text></view>
+      <view class="param-item"><text class="text-muted">触摸 IRQ</text><text>PA1</text></view>
+      <view class="param-item"><text class="text-muted">MQ-4 ADC</text><text>PA4 (ADC1)</text></view>
+    </view>
+  </view>
+
+  <!-- 屏幕命令 (ASRPRO.h) -->
+  <view class="card">
+    <text class="card-title">🗣️ 语音屏幕命令</text>
+    <text class="text-muted" style="font-size:20rpx">来源: ASRPRO.h ASRPRO_ScreenCmd_t</text>
+    <view class="cmd-list mt-16">
+      <view class="cmd-item" wx:for="{{screenCommands}}" wx:key="cmd">
+        <text class="cmd-name">{{item.cmd}}</text>
+        <text class="cmd-label">{{item.label}}</text>
+        <text class="cmd-screen">{{item.screen}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 任务列表 (freertos.c) -->
+  <view class="card">
+    <text class="card-title">📋 任务列表</text>
+    <text class="text-muted" style="font-size:20rpx">来源: freertos.c (9个RTOS任务)</text>
+    <view class="task-list mt-16">
+      <view class="task-item" wx:for="{{tasks}}" wx:key="name">
+        <view class="task-info">
+          <text class="task-name">{{item.name}}</text>
+          <text class="task-desc">{{item.desc}}</text>
+        </view>
+        <view class="task-meta">
+          <text class="text-muted">{{item.stack}}</text>
+          <text class="text-muted">{{item.priority}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- AI 特征归一化 -->
+  <view class="card">
+    <text class="card-title">📐 AI 特征归一化参数</text>
+    <text class="text-muted" style="font-size:20rpx">来源: network_data_params.h (StandardScaler)</text>
+    <view class="param-grid mt-16">
+      <view class="param-item"><text class="text-muted">运动距离 mean</text><text>232.96</text></view>
+      <view class="param-item"><text class="text-muted">运动距离 scale</text><text>156.45</text></view>
+      <view class="param-item"><text class="text-muted">静止距离 mean</text><text>233.47</text></view>
+      <view class="param-item"><text class="text-muted">静止距离 scale</text><text>156.61</text></view>
+    </view>
+  </view>
+
+  <!-- 固件版本 -->
+  <view class="card">
+    <text class="card-title">📦 固件版本</text>
+    <view class="param-grid mt-16">
+      <view class="param-item"><text class="text-muted">TouchGFX</text><text>4.25.0</text></view>
+      <view class="param-item"><text class="text-muted">X-CUBE-AI</text><text>2.2.0</text></view>
+      <view class="param-item"><text class="text-muted">HAL</text><text>FW_H7 V1.13.0</text></view>
+      <view class="param-item"><text class="text-muted">编译器</text><text>MDK-ARM V5.32</text></view>
+    </view>
+  </view>
+
+  <view class="text-center" style="padding:48rpx 0">
+    <text class="text-muted">智能桌面助手 v1.0.0</text>
+  </view>
+</view>
